@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Harmless popup guard test</title>
+<style>body{font:16px sans-serif;max-width:680px;margin:4rem auto;line-height:1.55}button{padding:.7rem 1rem;margin:.5rem 0}</style>
+<h1>Spam Shield popup test</h1>
+<p>Use this harmless page at localhost with the unpacked extension enabled. Browser popup behavior cannot be validated from a file URL.</p>
+<button id="click">Open a user-requested popup</button><p id="status">Ready</p>
+<p id="hook-check">Checking extension hook</p>
+<script>
+document.querySelector("#hook-check").textContent = String(window.open).includes("nativeOpen.call(window")
+  ? "MAIN-world popup guard injected" : "MAIN-world popup guard not detected";
+document.querySelector("#click").addEventListener("click", () => {
+  const popup = window.open("about:blank", "ssg-user-click-test", "width=300,height=200");
+  document.querySelector("#status").textContent = popup ? "User-initiated popup allowed by the content guard." : "Browser or extension blocked the popup.";
+});
+setTimeout(() => {
+  const popup = window.open("about:blank", "ssg-auto-test");
+  document.querySelector("#status").textContent += popup ? " Automatic call opened (check browser popup policy)." : " Automatic popup attempt blocked.";
+}, 1500);
+setInterval(() => {
+  if (document.visibilityState === "visible") window.open("about:blank", "ssg-dynamic-test");
+}, 5000);
+</script></html>

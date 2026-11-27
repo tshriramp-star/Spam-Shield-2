@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spam Shield Guard</title><link rel="stylesheet" href="popup.css"></head>
+<body><main><header><span class="mark">S</span><div><h1>Spam Shield</h1><p>Browser protection</p></div></header>
+<section class="state"><i id="stateDot"></i><div><strong id="stateText">Checking service</strong><small id="stateDetail">Local browser rules remain active</small></div><button id="toggle" title="Toggle protection" aria-label="Toggle protection">Ⅱ</button></section>
+<form id="scan-form" class="scan"><input id="scan-url" type="url" placeholder="https://example.org" required><label><input id="scan-consent" type="checkbox"> Send to Google Safe Browsing</label><button type="submit">Scan URL</button></form><p id="scan-result" role="status"></p><p id="notice" role="status"></p><button id="dashboard" class="primary">Open security dashboard</button><button id="options" class="secondary">Settings &amp; allowlist</button>
+<footer>Heuristics are indicators, not a safety verdict.</footer></main><script src="popup.js"></script></body></html>

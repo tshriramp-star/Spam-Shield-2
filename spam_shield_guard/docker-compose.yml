@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-spam_shield}
+      POSTGRES_USER: ${POSTGRES_USER:-spam_shield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cloud:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPAM_SHIELD_ENV: production
+      SPAM_SHIELD_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-spam_shield}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-spam_shield}
+      SPAM_SHIELD_SESSION_SECRET: ${SPAM_SHIELD_SESSION_SECRET:?set SPAM_SHIELD_SESSION_SECRET}
+      SPAM_SHIELD_CORS_ORIGINS: ${SPAM_SHIELD_CORS_ORIGINS:?set SPAM_SHIELD_CORS_ORIGINS}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  postgres_data:

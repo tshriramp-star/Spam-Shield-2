@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Spam Shield Guard",
+  "version": "2.0.0",
+  "description": "Local-first popup, ad, tracker, and suspicious-link protection.",
+  "permissions": ["storage", "declarativeNetRequest", "declarativeNetRequestFeedback", "tabs", "notifications", "alarms"],
+  "host_permissions": ["http://127.0.0.1:8765/*", "http://localhost:8765/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Spam Shield Guard",
+    "default_popup": "popup/index.html"
+  },
+  "options_page": "options/index.html",
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "blocklists", "enabled": true, "path": "rules/blocklist.json" }]
+  },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content/popup-main.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content/guard.js"], "run_at": "document_start", "world": "ISOLATED" }
+  ]
+}

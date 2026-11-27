@@ -1,0 +1,14 @@
+[Unit]
+Description=Spam Shield Guard local API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/spam_shield_guard
+ExecStart=%h/spam_shield_guard/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765 --no-access-log
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

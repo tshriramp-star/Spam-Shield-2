@@ -1,0 +1,1 @@
+Use Alembic migrations for PostgreSQL. The application startup creates missing tables for local tests only; production should run migrations first.
